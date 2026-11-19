@@ -1,5 +1,6 @@
-An `Operator` is one $`{H(4)}`$-irreducible lattice operator $`{\bar\psi \, \Gamma \, D \cdots D \, \psi}`$, given by its
-Dirac structure and its Clebsch-Gordan coefficients. The physics is explained on the theory page
+An `Operator` is one irreducible lattice operator $`{\bar\psi \, \Gamma \, D \cdots D \, \psi}`$, given by its
+Dirac structure and its Clebsch-Gordan coefficients. It transforms in an irrep of the hypercubic group $`{H(4)}`$ (the
+default) or of the 16-cell honeycomb group $`{W(F_4)}`$ (`group='honeycomb'`). The physics is explained on the theory page
 [Lattice operators](https://github.com/Tag-E/h4lat/wiki/Lattice-operators). Most of the time you will load operators
 from the bundled [operator database](https://github.com/Tag-E/h4lat/wiki/Operator-database); this page shows how to
 build one by hand and what it contains.
@@ -39,6 +40,7 @@ The arguments of `Operator` are:
 | `id` | an identifier, e.g. the operator ID in the database |
 | `irrep`, `block`, `index_block` | the irrep label, the copy of the irrep (from 1) and the column of the CG block (from 1) |
 | `gamma_pol_index` | the polarisation projector of the kinematic factor (0–5, default 0) |
+| `group` | the lattice group of the irrep: `'H4'` (default) or `'honeycomb'` (see [The 16-cell honeycomb group](https://github.com/Tag-E/h4lat/wiki/The-16-cell-honeycomb-group)); the operator keeps it in `op.group`, and an irrep that the group does not have is refused |
 
 ## What an operator contains
 
@@ -90,8 +92,9 @@ op = Operator_from_database(26) - Operator_from_database(27)    # vector operato
 print(op.irrep, op.C)
 ```
 
-The operands must have the same Dirac structure, number of indices and polarisation projector. The sum of operators
-of different irreps (or copies) has `irrep` (or `block`) set to `None`, and a sum has no `id`. The notebook
+The operands must have the same Dirac structure, number of indices, polarisation projector and group (an irrep label
+means different irreps in different groups). The sum of operators of different irreps (or copies) has `irrep` (or
+`block`) set to `None`, and a sum has no `id`. The notebook
 [`operator_algebra.ipynb`](https://github.com/Tag-E/h4lat/blob/main/examples/operator_algebra.ipynb) shows the
 details.
 
